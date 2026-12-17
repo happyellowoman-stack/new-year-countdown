@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Year Countdown</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #143622;
+      color: #f8fafc;
+    }
+    #timer {
+      font-size: 3rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-top: 10px;
+      color: #e6c656;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="heading">Countdown to New Year</h1>
+  <div id="timer">Loading...</div>
+
+  <script>
+    const nextYear = new Date().getFullYear() + 1;
+    const targetDate = new Date(`January 1, ${nextYear} 00:00:00`).getTime();
+    document.getElementById('heading').textContent = `Countdown to ${nextYear}`;
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('timer').textContent = `Happy New Year ${nextYear}!`;
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('timer').textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
